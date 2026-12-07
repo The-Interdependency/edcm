@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/skill-lib
-          ref: 38c64332b840b2bbe1c07e53aeee8996644548e9
+          ref: b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc
           path: skill-lib
 
       - name: Check vendored subset byte-for-byte
@@ -31,7 +31,7 @@ jobs:
         run: |
           python tools/check_consumer_drift.py ../edcm \
             --canon-root . \
-            --sha 38c64332b840b2bbe1c07e53aeee8996644548e9 \
+            --sha b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc \
             --strict-sha \
             --require-vendored
 
@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/skill-lib
-          ref: 38c64332b840b2bbe1c07e53aeee8996644548e9
+          ref: b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc
           path: skill-lib
 
       - name: Set up Python
