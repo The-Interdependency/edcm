@@ -1,5 +1,7 @@
 # EDCM
 
+> This repository is being rebuilt from spec; the previous contents are in `archive/` and files return only once their declared construction is verified.
+
 EDCM is the Energy–Dissonance Circuit Model measurement and evaluation repository.
 
 The active package is **0.2.0**, candidate `edcm-measurement-v2`. It preserves the frozen v1 canon data and metric equations while repairing transcript intake, result provenance and codec fidelity. Result schema **2.0.0** hashes every emitted compartment; codec **2** retains source text and token canon records. See the [migration and repair record](docs/migrations/0.2.0-audit-repair.md).
