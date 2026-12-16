@@ -38,7 +38,9 @@ EDCM measurement. No geometry or semantic proof status transfers.
 
 ## Historical compatibility
 
-`edcm.gonol`, `edcm.language`, lexical-floor artifacts and historical word-gonol
+The [retired constructor](https://github.com/The-Interdependency/edcm/blob/c13e0595b6175ae1e8ab867365516e0e55476737/edcm/gonol.py) is available in Git history. New branch comparisons read the carrier and vocabulary directly. Resuming a run requires a fresh reconstruction from the pinned corpus and temporary space for a second output.
+
+`edcm.language`, lexical-floor artifacts and historical word-gonol
 profiles retain their historical identities for explicit replay. They are not
 entrypoints for new construction research. Reproduce sealed claims with the
 exact original EDCM, UCNS and source commits, not the current package under old
@@ -52,3 +54,18 @@ constructor. Its source-retention repair does not claim geometric identity.
 Exact missing UCNS operations, future graduation of language workspaces,
 independent construction evaluation, and EDCM measurement validity remain
 source-specific unresolveds. Route repairs to the owning layer.
+
+## Lexical carrier observations
+
+The December 16, 2026 local review used the UCNS relational producer at
+`d7c6f51304ed6c32d48badf63132bea6de8af497`. Each branch held two nodes and one
+edge. Both decoded. Changing the root identity while keeping the source surface
+fixed raised `LexicalBridgeError`.
+
+A separate run used a synthetic lexicon with the lemma “run” and forms “running”
+and “runner”. The input loader supplied that fixture in place of the OEWN corpus.
+An unchanged resume reconstructed the same files. Changing “run” to “rug” in
+the direct vocabulary caused resume to reject the file.
+
+These observations cover the small fixture only. No automated suite was added.
+The former test module is absent. The full OEWN corpus remains unverified here.

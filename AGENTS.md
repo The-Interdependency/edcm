@@ -43,7 +43,7 @@ description: |
 
 For new construction use [Stack English](https://github.com/The-Interdependency/stack/tree/250a0afb7077b036a6c537411d004fa095c8b24a/research/english-gonol)
 or [Stack Python](https://github.com/The-Interdependency/stack/tree/250a0afb7077b036a6c537411d004fa095c8b24a/research/python-gonol).
-Resolve current owning commits before new work. EDCM’s retained `edcm.gonol` and `edcm.language`
+Resolve current owning commits before new work. EDCM’s retained `edcm.language`
 modules are historical replay surfaces, not active construction authority.
 
 ## Non-negotiable boundaries

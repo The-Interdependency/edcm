@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: OEWN evidence remains in external bindings and never enters intrinsic UCNS bytes
 #   admin_only: false
-#   tests: tests.test_language_relational_bridge
+#   verification: docs/GONOL_LANGUAGE_BOUNDARY.md (lexical carrier observations, synthetic inputs)
 #   rollout: explicit lexical-floor builder; no geometry, measurement, canon, or higher-language activation
 #   rollback: remove adapter and generated lexical artifacts while preserving source evidence modules
 #   requires: ucns_relational_carrier, edcm_language_oewn_source, edcm_language_affixes, edcm_language_morphology
@@ -46,7 +46,7 @@
 #
 # id: lexical_ucns_producer_is_exactly_verified
 #   given: EDCM opens the UCNS relational construction API
-#   then: the checkout HEAD equals the merged producer commit and every construction freshly compiles the exact committed module bytes named by the verification receipt
+#   then: the checkout HEAD equals the merged producer commit and every construction freshly compiles the exact committed module bytes named by the verified source pin
 #   class: safety
 #   since: 2026-08-16
 #
@@ -327,100 +327,81 @@ def freeze_branch(
     binding_path = target / f"{branch}.binding.json"
     intrinsic_path.write_bytes(intrinsic)
     binding_path.write_bytes(binding)
-    receipt = {
-        "schema": "edcm.english-lexical-branch-freeze",
-        "version": "1.0.0",
-        "branch": branch,
-        "ucns_commit": UCNS_RELATIONAL_COMMIT,
-        "ucns_module_sha256": verification.module_sha256,
-        "node_count": len(value.node_binding),
-        "edge_count": len(value.edges),
-        "intrinsic_sha256": _digest(intrinsic),
-        "binding_sha256": _digest(binding),
-        "geometry_attached": False,
-        "measurement_attached": False,
-        "status": "UNRESOLVED",
-    }
-    (target / f"{branch}.receipt.json").write_bytes(canonical_json_bytes(receipt))
-    return receipt
+    return validate_frozen_branch(target, branch, verification)
 
 
-def validate_frozen_branch(
-    path: str | Path,
-    branch: str,
-    verification: UCNSProducerVerification,
-) -> dict[str, object]:
-    """Validate a resumable branch freeze completely or fail closed."""
-
+def _read_branch(path, branch, verification):
+    """Check the actual carrier and its external vocabulary in the same read."""
+    kinds = {"direct-atomic": ("surface","sense","synset"),
+             "molecular": ("surface","root","affix")}
+    if branch not in kinds:
+        raise LexicalBridgeError("unknown lexical branch")
     _, carrier_bytes, parse_carrier = _ucns_api(verification)
     root = Path(path)
-    receipt_bytes = (root / f"{branch}.receipt.json").read_bytes()
-    receipt = json.loads(receipt_bytes)
-    if canonical_json_bytes(receipt) != receipt_bytes:
-        raise LexicalBridgeError(f"{branch} receipt is not canonical")
-    if receipt.get("branch") != branch or receipt.get("ucns_commit") != UCNS_RELATIONAL_COMMIT:
-        raise LexicalBridgeError(f"{branch} receipt identity mismatch")
-    if receipt.get("ucns_module_sha256") != verification.module_sha256:
-        raise LexicalBridgeError(f"{branch} producer module mismatch")
-    if receipt.get("status") != "UNRESOLVED":
-        raise LexicalBridgeError(f"{branch} pre-replay status mismatch")
     intrinsic = (root / f"{branch}.ucns.json").read_bytes()
-    binding_bytes = (root / f"{branch}.binding.json").read_bytes()
-    if _digest(intrinsic) != receipt.get("intrinsic_sha256") or _digest(binding_bytes) != receipt.get("binding_sha256"):
-        raise LexicalBridgeError(f"{branch} freeze digest mismatch")
+    raw = (root / f"{branch}.binding.json").read_bytes()
     try:
         carrier = parse_carrier(intrinsic)
-    except ValueError as exc:
-        raise LexicalBridgeError(f"{branch} intrinsic carrier is invalid") from exc
-    if carrier_bytes(carrier) != intrinsic:
-        raise LexicalBridgeError(f"{branch} intrinsic carrier is not canonical")
-    if len(carrier.nodes) != receipt.get("node_count"):
-        raise LexicalBridgeError(f"{branch} intrinsic node count mismatch")
-    if len(carrier.edges) != receipt.get("edge_count"):
-        raise LexicalBridgeError(f"{branch} intrinsic edge count mismatch")
-    binding = json.loads(binding_bytes)
-    if canonical_json_bytes(binding) != binding_bytes:
-        raise LexicalBridgeError(f"{branch} binding is not canonical")
-    if binding.get("branch") != branch or binding.get("ucns_commit") != UCNS_RELATIONAL_COMMIT:
-        raise LexicalBridgeError(f"{branch} binding identity mismatch")
-    if binding.get("ucns_module_sha256") != verification.module_sha256:
-        raise LexicalBridgeError(f"{branch} binding producer mismatch")
-    if len(binding.get("node_binding", ())) != receipt.get("node_count"):
-        raise LexicalBridgeError(f"{branch} node count mismatch")
-    return receipt
+        binding = json.loads(raw)
+        nodes = binding["node_binding"]
+        relations = binding["relation_binding"]
+        if not isinstance(nodes, list) or not isinstance(relations, list):
+            raise ValueError("ordered binding required")
+        if len(nodes) != len(carrier.nodes) or carrier_bytes(carrier) != intrinsic:
+            raise ValueError("carrier size or encoding differs")
+        expected = dict(schema=BRANCH_SCHEMA, version=BRANCH_VERSION, branch=branch,
+                        ucns_commit=UCNS_RELATIONAL_COMMIT, ucns_module_sha256=verification.module_sha256,
+                        node_binding=nodes, relation_binding=relations)
+        if canonical_json_bytes(expected) != raw:
+            raise ValueError("binding profile differs")
+        seen = set()
+        for i, node in enumerate(nodes):
+            key = (node["kind"], node["identity"])
+            if (set(node) != {"kind","identity","address"} or type(node["address"]) is not int
+                    or node["address"] != i or key[0] not in kinds[branch]
+                    or not isinstance(key[1], str) or not key[1] or key in seen):
+                raise ValueError("invalid node binding")
+            seen.add(key)
+        labels = [r["label"] for r in relations]
+        if (any(not isinstance(label,str) or not label for label in labels)
+                or canonical_json_bytes(_relation_codes(labels)[1]) != canonical_json_bytes(relations)
+                or {edge.relation for edge in carrier.edges} != set(range(len(labels)))):
+            raise ValueError("relation vocabulary differs")
+        for edge in carrier.edges:
+            pair = (nodes[edge.source]["kind"], nodes[edge.target]["kind"])
+            label = labels[edge.relation]
+            if branch == "direct-atomic":
+                required = {"has-sense": ("surface","sense"), "in-synset": ("sense","synset")}.get(label)
+                if label.startswith(("sense:", "synset:")):
+                    required = (label.split(":",1)[0],)*2
+                if pair != required:
+                    raise ValueError("relation endpoints differ")
+            elif not ((label == "root-evidence" and pair == ("surface","root")
+                       and nodes[edge.source]["identity"] == nodes[edge.target]["identity"])
+                      or (label.startswith("decomposition:") and pair[0] == "surface"
+                          and pair[1] in ("surface","affix"))):
+                raise ValueError("decomposition endpoints differ")
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        raise LexicalBridgeError(f"{branch} invalid carrier or vocabulary") from exc
+    return intrinsic, {row["identity"] for row in nodes if row["kind"] == "surface"}, len(nodes), len(carrier.edges)
 
 
-def compare_frozen_branches(
-    path: str | Path,
-    verification: UCNSProducerVerification,
-) -> dict[str, object]:
-    """Compare only already-frozen and digest-validated branch artifacts."""
+def validate_frozen_branch(path, branch, verification):
+    _, _, nodes, edges = _read_branch(path, branch, verification)
+    return dict(branch=branch, node_count=nodes, edge_count=edges, status="UNRESOLVED")
 
+
+def compare_frozen_branches(path, verification):
     root = Path(path)
-    receipts: dict[str, Mapping[str, Any]] = {}
-    bindings: dict[str, Mapping[str, Any]] = {}
-    for branch in ("direct-atomic", "molecular"):
-        receipt = validate_frozen_branch(root, branch, verification)
-        binding_bytes = (root / f"{branch}.binding.json").read_bytes()
-        receipts[branch] = receipt
-        bindings[branch] = json.loads(binding_bytes)
-    direct_surfaces = {
-        row["identity"] for row in bindings["direct-atomic"]["node_binding"]
-        if row["kind"] == "surface"
-    }
-    molecular_surfaces = {
-        row["identity"] for row in bindings["molecular"]["node_binding"]
-        if row["kind"] == "surface"
-    }
+    direct, direct_surfaces, _, _ = _read_branch(root, "direct-atomic", verification)
+    molecular, molecular_surfaces, _, _ = _read_branch(root, "molecular", verification)
     result = {
         "schema": "edcm.english-lexical-frozen-comparison",
         "version": "1.0.0",
-        "direct_receipt_sha256": _digest(canonical_json_bytes(receipts["direct-atomic"])),
-        "molecular_receipt_sha256": _digest(canonical_json_bytes(receipts["molecular"])),
         "shared_surface_count": len(direct_surfaces & molecular_surfaces),
         "direct_only_surface_count": len(direct_surfaces - molecular_surfaces),
         "molecular_only_surface_count": len(molecular_surfaces - direct_surfaces),
-        "intrinsic_equal": receipts["direct-atomic"]["intrinsic_sha256"] == receipts["molecular"]["intrinsic_sha256"],
+        "intrinsic_equal": direct == molecular,
         "interpretation": "preserved-disagreement; no structural equivalence or measurement claim",
         "status": "UNRESOLVED",
     }
