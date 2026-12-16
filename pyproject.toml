@@ -30,13 +30,13 @@ Issues = "https://github.com/The-Interdependency/edcm/issues"
 [project.optional-dependencies]
 dev = ["build>=1.2", "pytest>=8.0", "twine>=5.0"]
 metapat = [
-  "metapat @ git+https://github.com/The-Interdependency/metapat.git@54bd394746426b37d5ca2e996071ace526fbdc9a",
+  "metapat @ git+https://github.com/The-Interdependency/metapat.git@548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
 ]
 ucns-profile = [
   "ucns @ git+https://github.com/The-Interdependency/ucns.git@a98c9e6c69804a8a08d0786b1d8b450bb2c49a97",
 ]
 full-stack = [
-  "metapat @ git+https://github.com/The-Interdependency/metapat.git@54bd394746426b37d5ca2e996071ace526fbdc9a",
+  "metapat @ git+https://github.com/The-Interdependency/metapat.git@548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
   "ucns @ git+https://github.com/The-Interdependency/ucns.git@a98c9e6c69804a8a08d0786b1d8b450bb2c49a97",
 ]
 # Historical v0.1-v0.4 joint experiments remain pinned to their evidence epoch.

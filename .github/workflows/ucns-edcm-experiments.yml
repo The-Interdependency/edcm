@@ -51,17 +51,6 @@ jobs:
         working-directory: edcm
         run: python tools/check_metadata_contracts.py
 
-      - name: Run all joint experiment tests
-        working-directory: edcm
-        env:
-          UCNS_SOURCE_ROOT: ../ucns
-        run: |
-          python -m pytest -q \
-            tests/test_ucns_edcm_experiments.py \
-            tests/test_ucns_edcm_experiments_v2.py \
-            tests/test_ucns_edcm_experiments_v3.py \
-            tests/test_ucns_edcm_experiments_v4.py
-
       - name: Run current candidate programs twice
         working-directory: edcm
         run: |

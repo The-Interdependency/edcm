@@ -45,16 +45,14 @@ METAPAT_SOURCE_REPOSITORY = "https://github.com/The-Interdependency/metapat"
 METAPAT_INSTALL_HINT = (
     "Install the canonical METAPAT package with: "
     "python -m pip install 'metapat @ git+https://github.com/"
-    "The-Interdependency/metapat.git@b30b1363706731d28867ef2e6366512f9254f5e8'"
+    "The-Interdependency/metapat.git@548420b2e9f0b3df4dacd99b65390b1c6910f7c0'"
 )
-# Schema 1.2.0 expands producer-owned module kinds and source-reference
-# precision while retaining the consumer fields projected below. Keep 1.0.0
-# readable for already-recorded envelopes; reject unreviewed future schemas.
-SUPPORTED_ENVELOPE_SCHEMAS = frozenset(
-    {
-        ("metapat.module-envelope", "1.0.0"),
-        ("metapat.module-envelope", "1.2.0"),
-    }
+# A wire version alone cannot distinguish two revisions of the same canon.
+SUPPORTED_ENVELOPE_SCHEMAS = frozenset({("metapat.module-envelope", "3.0.0")})
+METAPAT_IDENTITY = (
+    "metapat-canon-v5",
+    "5.0.0",
+    "786e2574cefc3da6962d430e9f87143b4c1c998715e2b74f4c42c69ed34b3f68",
 )
 _ENVELOPE_INPUT_KEYS = (
     "metapat_envelope",
@@ -179,6 +177,9 @@ class ActualMetapatAdapter:
         "MetapatModuleEnvelope",
         "MODULE_ENVELOPE_SCHEMA_ID",
         "MODULE_ENVELOPE_SCHEMA_VERSION",
+        "CANON_VERSION",
+        "CANON_IDENTITY_SCHEMA_VERSION",
+        "canon_digest",
     )
 
     def __init__(self, module: ModuleType) -> None:
@@ -198,6 +199,10 @@ class ActualMetapatAdapter:
                 f"Unsupported METAPAT envelope schema {schema!r}; "
                 f"supported={sorted(SUPPORTED_ENVELOPE_SCHEMAS)!r}"
             )
+
+        identity = (module.CANON_VERSION, module.CANON_IDENTITY_SCHEMA_VERSION, module.canon_digest())
+        if identity != METAPAT_IDENTITY:
+            raise UnsupportedMetapatSchemaError("METAPAT canon differs from the reviewed v5 producer")
 
         envelope_type = module.MetapatModuleEnvelope
         for constructor in ("from_dict", "from_json"):
@@ -260,7 +265,10 @@ class ActualMetapatAdapter:
 
         # Producer-owned round-trip validation binds this consumer to the exact
         # canonical schema and provenance calculation without duplicating either.
-        return self._envelope_type.from_dict(envelope.to_dict())
+        checked = self._envelope_type.from_dict(envelope.to_dict())
+        if (checked.canon_version, checked.canon_digest) != (METAPAT_IDENTITY[0], METAPAT_IDENTITY[2]):
+            raise UnsupportedMetapatSchemaError("envelope differs from the reviewed METAPAT canon")
+        return checked
 
     def normalize(self, payload: Mapping[str, Any]) -> dict[str, Any]:
         state = dict(payload)

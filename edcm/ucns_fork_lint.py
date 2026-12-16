@@ -155,6 +155,10 @@ def _load_stack() -> tuple[ModuleType, ModuleType]:
             "full-stack packages are missing required public surfaces: "
             + ", ".join(missing)
         )
+    # This entry point can run independently of the measurement pipeline.
+    from .metapat_adapter import ActualMetapatAdapter
+
+    ActualMetapatAdapter(metapat)
     return ucns, metapat
 
 
