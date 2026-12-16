@@ -26,7 +26,7 @@ producer schema or convert semantic labels into measured values.
 #   network_boundary: none
 #   user_data_boundary: preserves caller-supplied METAPAT source statements and references exactly
 #   admin_only: false
-#   tests: tests.test_metapat_adapter, tests.test_shared_stack_contract
+#   tests: .github/workflows/ci.yml
 #   rollout: default_enabled
 #   rollback: remove module and restore METAPAT-unavailable status in layer assembly
 #   requires: optional metapat package

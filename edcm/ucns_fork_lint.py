@@ -22,7 +22,7 @@ a payload fork is invalid for semantic integration.
 #   network_boundary: optional package import only; no network performed by runtime code
 #   user_data_boundary: semantic module ids and unresolved constraints remain producer provenance; transcript content and measurement values are not accepted
 #   admin_only: false
-#   tests: tests.test_ucns_fork_lint
+#   tests: .github/workflows/ucns-fork-lint.yml
 #   rollout: optional_full_stack_integration
 #   rollback: remove exports and consumer call sites; METAPAT authorization and UCNS geometry remain separate upstream authorities
 #   requires: edcm_metapat_adapter, edcm_ucns_adapter

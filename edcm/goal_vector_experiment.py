@@ -29,7 +29,7 @@ attached.  Formal geometry and formal completion remain typed ``NA``.
 #   network_boundary: none; exact UCNS producer must already be installed
 #   user_data_boundary: fixed synthetic utterances only
 #   admin_only: false
-#   tests: tests/test_goal_vector_experiment.py
+#   tests: hmmm
 #   rollout: explicit controlled candidate experiment; no default activation or canon selection
 #   rollback: remove this module, its test, workflow invocation, design note, and versioned evidence without changing the frozen measurement baseline
 #   requires: edcm_ucns_adapter

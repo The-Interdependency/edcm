@@ -27,7 +27,7 @@ never represented only by a bare ``default`` label.
 #   network_boundary: none
 #   user_data_boundary: threads caller payloads through deterministic package-local layers; transcript content is hashed in final result identity
 #   admin_only: false
-#   tests: tests.test_measurement, tests.test_ucns_adapter, tests.test_metapat_adapter, tests.test_shared_stack_contract, tests.test_audit_regressions
+#   tests: .github/workflows/ci.yml
 #   rollout: default_enabled
 #   rollback: restore prior layer assembly and remove shared-stack result delivery
 #   requires: edcm_metapat_adapter, edcm_ucns_adapter, edcm_measurement, edcm_shared_stack

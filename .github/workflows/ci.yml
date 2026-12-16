@@ -93,6 +93,8 @@ jobs:
               "transcript": "A: Preserve exact semantic authority.",
               "metapat_envelope": envelope,
           })
+          assert envelope.canon_version == "metapat-canon-v5"
+          assert envelope.schema_version == "3.0.0"
           assert result["metapat_semantics"]["canon_digest"] == envelope.canon_digest
           assert result["metapat_semantics"]["provenance_digest"] == envelope.provenance_digest
           assert result["edcm_result"]["ucns_profile_observation"]["state"] == "NA"

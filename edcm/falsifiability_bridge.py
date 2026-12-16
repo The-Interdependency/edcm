@@ -22,7 +22,7 @@ or empirical physics validation is transferred by this module.
 #   network_boundary: none
 #   user_data_boundary: audits arbitrary input/output text supplied by the caller
 #   admin_only: false
-#   tests: tests.test_falsifiability_bridge
+#   tests: hmmm
 #   rollout: default_enabled
 #   rollback: remove module and its references
 #   requires: edcm_energy_claims

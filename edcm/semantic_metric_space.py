@@ -22,7 +22,7 @@ externally verified construction records, not authentication or observations.
 #   network_boundary: none
 #   user_data_boundary: none
 #   admin_only: false
-#   tests: tests/test_semantic_metric_space.py
+#   tests: hmmm
 #   rollout: candidate adapter; existing scalar computation unchanged
 #   rollback: remove adapter; existing RoundMetrics remain authoritative measurement output
 #   requires: edcm_metric_origin_specs_v0, external Stack metric-origin-set receipts

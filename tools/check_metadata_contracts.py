@@ -8,7 +8,7 @@ Usage:
 The checker is intentionally repository-specific. Canonical block parsing and
 collection remain owned by skill-lib/msdmd; this gate enforces EDCM's declared
 native-module policy and verifies that metadata test references resolve to real
-files.
+files. A retired suite is marked hmmm until a real evidence path exists.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ REQUIRED_FIELDS = (
     "unresolved",
 )
 
-NON_HMMM_FIELDS = tuple(field for field in REQUIRED_FIELDS if field != "unresolved")
+NON_HMMM_FIELDS = tuple(field for field in REQUIRED_FIELDS if field not in {"unresolved", "tests"})
 
 
 @dataclass(frozen=True)
@@ -208,10 +208,6 @@ def main() -> int:
     args = parser.parse_args()
     report = run(Path(args.root))
     print(json.dumps(report.as_dict(), indent=2, sort_keys=True))
-    # PR 88 retired the suite. Keep missing references visible in the report.
-    if not any((Path(args.root) / "tests").rglob("test_*.py")):
-        if all(f.code == "MISSING_TEST_REFERENCE" for f in report.findings):
-            return 0
     return 0 if report.passed else 1
 
 

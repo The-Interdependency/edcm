@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: transcript-shaped inputs (turn ids, speakers, surface forms, payload content)
 #   admin_only: false
-#   tests: tests.test_edcmucns_identity_v031, tests.test_edcmucns_encoder_v031, tests.test_edcmucns_scopes_v031, tests.test_edcmucns_epochs_v031
+#   tests: hmmm
 #   rollout: default_enabled
 #   rollback: remove package and its references
 #   requires: edcm.ucns_objects

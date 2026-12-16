@@ -18,7 +18,7 @@ the semantic origin silently. None of these words are observation evidence.
 #   network_boundary: none
 #   user_data_boundary: none
 #   admin_only: false
-#   tests: tests/test_metric_origin_spec.py
+#   tests: hmmm
 #   rollout: candidate semantic instrument specification
 #   rollback: remove module and dependent Stack origin constructions
 #   requires: edcmbone_metrics_compute, edcmbone_canon_loader

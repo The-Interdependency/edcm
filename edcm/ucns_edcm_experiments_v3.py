@@ -25,7 +25,7 @@ falsifier, and structural projection and always leaves canon unselected.
 #   network_boundary: none; exact UCNS checkout and installed package are verified locally
 #   user_data_boundary: fixed synthetic development and holdout transcripts only
 #   admin_only: false
-#   tests: tests/test_ucns_edcm_experiments_v3.py
+#   tests: .github/workflows/ucns-edcm-experiments.yml
 #   rollout: explicit versioned research program; v0.1 and v0.2 remain immutable and no canon selection is made
 #   rollback: remove v0.3 module, workflow calls, and result; earlier reports and frozen baseline remain unchanged
 #   requires: edcm_ucns_edcm_experiments, edcm_ucns_edcm_experiments_v2, edcmbone_parser_turns_rounds, edcmbone_metrics_compute

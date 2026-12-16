@@ -20,7 +20,7 @@ Package presence alone never counts as profile recognition.
 #   network_boundary: none
 #   user_data_boundary: none
 #   admin_only: false
-#   tests: tests.test_ucns_dependency
+#   tests: hmmm
 #   rollout: optional dependency diagnostic
 #   rollback: report typed dependency absence while base EDCM remains operational
 #   requires: edcm_ucns_adapter

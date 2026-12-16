@@ -54,7 +54,7 @@ Frozen choices for ``edcm.gonol/v1``:
 #   network_boundary: none
 #   user_data_boundary: caller-supplied source, relation, participants, and source_id remain in memory and are not transmitted
 #   admin_only: false
-#   tests: tests.test_gonol_constructor
+#   tests: hmmm
 #   rollout: explicit candidate constructor; no canon selection, measurement activation, UCNS function operation, or Mobius coupling promotion
 #   rollback: remove this module; historical lexical-floor and UCNS observation adapters remain unchanged
 #   requires: none

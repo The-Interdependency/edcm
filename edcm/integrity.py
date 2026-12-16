@@ -26,7 +26,7 @@ silently.
 #   network_boundary: none
 #   user_data_boundary: none
 #   admin_only: false
-#   tests: tests.test_integrity
+#   tests: .github/workflows/ci.yml
 #   rollout: default_enabled
 #   rollback: remove integrity module and CI invocation only after replacing with an equivalent or stronger gate
 #   requires: edcm_measurement, edcm_ucns_objects
