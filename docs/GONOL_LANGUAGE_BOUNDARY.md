@@ -54,3 +54,18 @@ constructor. Its source-retention repair does not claim geometric identity.
 Exact missing UCNS operations, future graduation of language workspaces,
 independent construction evaluation, and EDCM measurement validity remain
 source-specific unresolveds. Route repairs to the owning layer.
+
+## Lexical carrier observations
+
+The December 16, 2026 local review used the UCNS relational producer at
+`d7c6f51304ed6c32d48badf63132bea6de8af497`. Each branch held two nodes and one
+edge. Both decoded. Changing the root identity while keeping the source surface
+fixed raised `LexicalBridgeError`.
+
+A separate run used a synthetic lexicon with the lemma “run” and forms “running”
+and “runner”. The input loader supplied that fixture in place of the OEWN corpus.
+An unchanged resume reconstructed the same files. Changing “run” to “rug” in
+the direct vocabulary caused resume to reject the file.
+
+These observations cover the small fixture only. No automated suite was added.
+The former test module is absent. The full OEWN corpus remains unverified here.

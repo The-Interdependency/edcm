@@ -14,7 +14,7 @@
 #   network_boundary: git clone only when --acquire is explicitly supplied
 #   user_data_boundary: public licensed lexical evidence only
 #   admin_only: false
-#   tests: tests.test_language_relational_bridge
+#   verification: docs/GONOL_LANGUAGE_BOUNDARY.md (lexical carrier observations, synthetic inputs)
 #   rollout: explicit builder
 #   rollback: remove builder and generated artifacts
 #   requires: edcm_language_relational_bridge

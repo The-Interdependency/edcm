@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: OEWN evidence remains in external bindings and never enters intrinsic UCNS bytes
 #   admin_only: false
-#   tests: tests.test_language_relational_bridge
+#   verification: docs/GONOL_LANGUAGE_BOUNDARY.md (lexical carrier observations, synthetic inputs)
 #   rollout: explicit lexical-floor builder; no geometry, measurement, canon, or higher-language activation
 #   rollback: remove adapter and generated lexical artifacts while preserving source evidence modules
 #   requires: ucns_relational_carrier, edcm_language_oewn_source, edcm_language_affixes, edcm_language_morphology
