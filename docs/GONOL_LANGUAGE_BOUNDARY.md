@@ -38,7 +38,9 @@ EDCM measurement. No geometry or semantic proof status transfers.
 
 ## Historical compatibility
 
-`edcm.gonol`, `edcm.language`, lexical-floor artifacts and historical word-gonol
+The [retired constructor](https://github.com/The-Interdependency/edcm/blob/c13e0595b6175ae1e8ab867365516e0e55476737/edcm/gonol.py) is available in Git history. New branch comparisons read the carrier and vocabulary directly. Resuming a run requires a fresh reconstruction from the pinned corpus and temporary space for a second output.
+
+`edcm.language`, lexical-floor artifacts and historical word-gonol
 profiles retain their historical identities for explicit replay. They are not
 entrypoints for new construction research. Reproduce sealed claims with the
 exact original EDCM, UCNS and source commits, not the current package under old
