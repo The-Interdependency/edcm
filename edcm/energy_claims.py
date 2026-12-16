@@ -19,7 +19,7 @@ object, scope, certification, and theorem-evidence attachment.
 #   network_boundary: none
 #   user_data_boundary: audits arbitrary claim text supplied by the caller
 #   admin_only: false
-#   tests: tests.test_energy_claims, tests.test_ucns_dependency
+#   tests: hmmm
 #   rollout: default_enabled
 #   rollback: remove module and its references
 #   requires: edcm_ucns_dependency

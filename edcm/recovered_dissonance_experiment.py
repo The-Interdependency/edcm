@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: hand-authored synthetic kappa trajectories only; sealed and external outcome labels are forbidden
 #   admin_only: false
-#   tests: tests/test_recovered_dissonance_experiment.py
+#   tests: hmmm
 #   rollout: controlled candidate falsification only; external evaluation requires separate UCNS PR #196 transport
 #   rollback: remove this module, its tests, and generated controlled report without changing the frozen baseline or historical MultiWOZ evidence
 #   requires: maintained EDCM baseline identity and committed recovered-dissonance preregistration

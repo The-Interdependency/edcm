@@ -23,7 +23,7 @@ interpretations, resolver disagreements, and all falsifiers.
 #   network_boundary: none; exact UCNS checkout and installed package are verified locally
 #   user_data_boundary: fixed synthetic transcripts with declared node/reference annotations only
 #   admin_only: false
-#   tests: tests/test_ucns_edcm_experiments_v4.py
+#   tests: .github/workflows/ucns-edcm-experiments.yml
 #   rollout: explicit versioned research program; v0.1-v0.3 remain immutable and no canon selection is made
 #   rollback: remove v0.4 module, workflow calls, and result; earlier reports and frozen baseline remain unchanged
 #   requires: edcm_ucns_edcm_experiments, edcm_ucns_edcm_experiments_v2, edcm_ucns_edcm_experiments_v3, edcmbone_parser_turns_rounds, edcmbone_metrics_compute

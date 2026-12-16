@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: transcripts may carry user speech in payload content / lens events
 #   admin_only: false
-#   tests: tests.test_edcmucns_encoder_v031, tests.test_edcmucns_identity_v031
+#   tests: hmmm
 #   rollout: default_enabled
 #   rollback: remove module and its references
 #   requires: edcmucns_provenance

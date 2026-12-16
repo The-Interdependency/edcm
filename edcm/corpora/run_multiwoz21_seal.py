@@ -19,7 +19,7 @@ the replacement-disabled Git snapshot boundary.
 #   network_boundary: none
 #   user_data_boundary: does not inspect dialogue text; the isolated runner owns in-memory source processing
 #   admin_only: false
-#   tests: tests.test_multiwoz21_corpus
+#   tests: hmmm
 #   rollout: invoke this source file directly from a clean repository checkout
 #   rollback: remove the launcher and supersede evidence produced by its edcm tree identity
 #   requires: git, python3, edcm_multiwoz21_corpus

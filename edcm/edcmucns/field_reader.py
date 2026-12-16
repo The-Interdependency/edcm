@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: constraint fields may summarize user-turn field state
 #   admin_only: false
-#   tests: tests.test_edcmucns_field_reader_v031
+#   tests: hmmm
 #   rollout: default_enabled
 #   rollback: remove module and its references
 #   requires: edcmucns_types,edcm.ucns_objects

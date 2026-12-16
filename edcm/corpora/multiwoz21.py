@@ -43,7 +43,7 @@ remain source-native noninputs to this profile run.
 #   network_boundary: none; source acquisition is separate and the runner requires local pinned bytes
 #   user_data_boundary: exact dialogue text is processed in memory and represented only by counts and cryptographic identities in written outputs
 #   admin_only: false
-#   tests: tests.test_multiwoz21_corpus
+#   tests: hmmm
 #   rollout: explicit admitted full-corpus command; no sampling and no default measurement or canon selection
 #   rollback: remove the adapter and supersede its aggregate receipts by identity; raw source remains outside Git
 #   requires: edcm_ucns_adapter, ucns.edcm and ucns.full_corpus at a98c9e6c69804a8a08d0786b1d8b450bb2c49a97

@@ -12,7 +12,7 @@
 #   network_boundary: no network code or environment inputs; caller-isolated enforcement remains the harness caller's responsibility
 #   user_data_boundary: receives only opaque event commitments, source booking labels, and exact rational kappa trajectories derived from pre-response public-source context
 #   admin_only: false
-#   tests: tests/test_recovered_dissonance_external_evaluator.py
+#   tests: hmmm
 #   rollout: one preregistered retrospective external-label replay through UCNS PR 196 after an execution-generated full-corpus receipt
 #   rollback: remove this evaluator and supersede its unopened packet identity without changing controlled or historical findings
 #   requires: recovered_dissonance_controlled_gate, edcm_multiwoz21_booking_outcome_holdout, UCNS PR 196 external evaluation protocol

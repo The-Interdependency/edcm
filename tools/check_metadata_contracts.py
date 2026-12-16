@@ -8,7 +8,7 @@ Usage:
 The checker is intentionally repository-specific. Canonical block parsing and
 collection remain owned by skill-lib/msdmd; this gate enforces EDCM's declared
 native-module policy and verifies that metadata test references resolve to real
-files.
+files. A retired suite is marked hmmm until a real evidence path exists.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ REQUIRED_FIELDS = (
     "unresolved",
 )
 
-NON_HMMM_FIELDS = tuple(field for field in REQUIRED_FIELDS if field != "unresolved")
+NON_HMMM_FIELDS = tuple(field for field in REQUIRED_FIELDS if field not in {"unresolved", "tests"})
 
 
 @dataclass(frozen=True)

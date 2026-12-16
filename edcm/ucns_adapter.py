@@ -27,7 +27,7 @@ validity claim. The retired ordered-occurrence bridge input forms fail closed.
 #   network_boundary: none
 #   user_data_boundary: exact source turns remain in caller-owned in-memory results and are not transmitted
 #   admin_only: false
-#   tests: tests.test_ucns_adapter, tests.test_ucns_dependency, tests.test_shared_stack_contract
+#   tests: .github/workflows/ci.yml
 #   rollout: optional exact-profile activation only when the pinned producer commit and profile surface match
 #   rollback: suspend the optional adapter; base EDCM measurement remains operational
 #   requires: ucns.edcm at a98c9e6c69804a8a08d0786b1d8b450bb2c49a97

@@ -29,7 +29,7 @@ in-process layer state and does not authenticate producers.
 #   network_boundary: none
 #   user_data_boundary: hashes caller transcript content and preserves caller source reference without external transmission
 #   admin_only: false
-#   tests: tests.test_shared_stack_contract, tests.test_ucns_adapter, tests.test_audit_regressions
+#   tests: .github/workflows/ci.yml
 #   rollout: default_enabled
 #   rollback: remove the profile-observation compartment and restore the prior result schema only with a versioned migration
 #   requires: edcmucns_manifest, edcm_metapat_adapter, edcm_ucns_adapter, edcm_measurement

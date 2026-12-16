@@ -24,7 +24,7 @@ The generated report is research evidence. It never selects canon.
 #   network_boundary: none; UCNS must already be installed from the pinned commit
 #   user_data_boundary: fixed synthetic transcripts only in the default program
 #   admin_only: false
-#   tests: tests/test_ucns_edcm_experiments.py
+#   tests: .github/workflows/ucns-edcm-experiments.yml
 #   rollout: explicit research runner; no default canon selection
 #   rollback: remove module and workflow; frozen edcm.measurement baseline remains unchanged
 #   requires: edcm_package, edcmbone_parser_turns_rounds, edcmbone_metrics_compute

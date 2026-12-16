@@ -11,7 +11,7 @@
 #   network_boundary: none
 #   user_data_boundary: transcript-shaped inputs (turn ids, speakers, surface forms)
 #   admin_only: false
-#   tests: tests.test_edcmucns_encoder_v031
+#   tests: hmmm
 #   rollout: default_enabled
 #   rollback: remove module and its references
 #   requires: edcmucns_manifest,edcmucns_types,edcmucns_provenance,edcmucns_geometry

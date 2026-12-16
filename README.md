@@ -6,6 +6,12 @@ The active package is **0.2.0**, candidate `edcm-measurement-v2`. It preserves t
 
 The repository separates current measurement, candidate experiments, and exact historical corpus/construction replay. Active language construction belongs to Stack and consumes UCNS constructors. No package, representation or passing test establishes empirical validity or selects canon.
 
+## METAPAT v5
+
+The `metapat` and `full-stack` extras use [the same producer revision](https://github.com/The-Interdependency/metapat/tree/548420b2e9f0b3df4dacd99b65390b1c6910f7c0). The adapter binds canon v5, identity schema 5.0.0 and envelope 3.0.0. Regenerate inputs from reviewed v5 statements. Keep historical envelopes with their original producer.
+
+A METAPAT state describes the configuration of constitutive relations. An EDCM readout measures an aspect of the supplied evidence. Attaching semantic provenance establishes neither a measurement nor the action responsible for a change.
+
 ## UCNS–EDCM canon
 
 The joint canon is reciprocal rather than inherited:

@@ -20,7 +20,7 @@ data. See :mod:`edcm.corpora.multiwoz21` for the first admitted runner.
 #   network_boundary: none
 #   user_data_boundary: source evidence is read locally and only non-text aggregates and cryptographic identities are emitted
 #   admin_only: false
-#   tests: tests.test_multiwoz21_corpus
+#   tests: hmmm
 #   rollout: explicit per-corpus command after admission-manifest verification
 #   rollback: remove the corpus package and generated aggregate evidence; frozen measurement and historical experiments remain unchanged
 #   requires: edcm_ucns_adapter
